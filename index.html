@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Training</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c23a22"><meta name="apple-mobile-web-app-title" content="Training">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:Barlow;font-weight:600;src:url(barlow-600.woff2)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#c23a22;color:#fff;font:600 18px/1.4 Barlow,Arial,sans-serif;display:grid;place-items:center;padding:20px}form{width:100%;max-width:340px;display:grid;gap:12px}img{width:96px;border-radius:22px;border:3px solid #fff}h1{margin:0;font-size:34px}input,button{font:inherit;min-height:52px;border:0;border-radius:10px;padding:10px 16px;width:100%}input{background:#fff;color:#24110d}button{background:#24110d;color:#fff}input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}p{margin:0;min-height:26px}[hidden]{display:none}</style></head>
+<body><form id="f" hidden><img src="icon-192.png" alt=""><h1>Training</h1><input type="text" name="username" value="training" autocomplete="username" hidden><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" required><button id="b">Entsperren</button><p id="m" role="status"></p></form>
+<script>{
+const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const db=()=>new Promise((r,j)=>{const q=indexedDB.open('training-key',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const kv=async(m,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',m),q=fn(t.objectStore('k'));t.oncomplete=()=>r(q.result);t.onerror=()=>j(t.error)})};
+const open_=async(key,e)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},key,un(e.data)));
+const run=h=>{document.open();document.write(h);document.close()};
+(async()=>{navigator.serviceWorker?.register('sw.js').catch(()=>{});
+let e;try{const r=await fetch('app.enc');if(!r.ok)throw 0;e=await r.json()}catch{$('f').hidden=false;$('m').textContent='Die App ist noch nicht hochgeladen oder du bist offline.';return}
+try{const k=await kv('readonly',s=>s.get('key'));if(k)return run(await open_(k,e))}catch{}
+$('f').hidden=false;
+$('f').onsubmit=async ev=>{ev.preventDefault();$('b').disabled=true;$('m').textContent='Wird entsperrt …';
+try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode($('p').value.normalize('NFC')),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(e.salt),iterations:e.n},b,{name:'AES-GCM',length:256},false,['decrypt']);
+const h=await open_(k,e);try{await kv('readwrite',s=>s.put(k,'key'))}catch{}run(h)}
+catch{$('m').textContent='Das Passwort stimmt nicht.';$('b').disabled=false;$('p').select()}}})();
+}</script></body></html>
