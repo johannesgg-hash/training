@@ -6,12 +6,13 @@
 @font-face{font-family:Archivo;font-weight:400 800;src:url(archivo.woff2)}
 :root{--bg:#ff6f43;--un:#c93d1c;--ink:#1d1212}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:600 17px/1.4 Archivo,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background .4s}
+html,body{margin:0;height:100%}html{overflow-anchor:none}
+body{background:var(--bg);color:var(--ink);font:600 17px/1.4 Archivo,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,p{margin:0}button,input{font:inherit;color:inherit}
-main{min-height:100%;display:flex;flex-direction:column;max-width:560px;margin:auto}
-.kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 18px 0;font-weight:800;font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
-.blase{position:relative;margin:14px 18px 0;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:18px 18px 20px;animation:plopp .35s cubic-bezier(.3,1.6,.6,1)}
+main{padding-top:calc(env(safe-area-inset-top) + 50px);min-height:100%;display:flex;flex-direction:column;max-width:560px;margin:auto}
+/* Fest, deckend und ganz breit: sonst legt iOS 26 einen unscharfen Schleier über den oberen Rand. Kein backdrop-filter, keine Transparenz, kein pointer-events:none. */
+.kopf{position:fixed;top:0;left:0;right:0;z-index:6;height:calc(env(safe-area-inset-top) + 50px);background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:env(safe-area-inset-top) max(18px,calc(50vw - 262px)) 0;font-weight:800;font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
+.blase{position:relative;scroll-margin-top:calc(env(safe-area-inset-top) + 60px);margin:8px 18px 0;background:#fff;border:5px solid var(--ink);border-radius:26px;padding:18px 18px 20px;animation:plopp .35s cubic-bezier(.3,1.6,.6,1)}
 .blase::after{content:'';position:absolute;bottom:-21px;left:58%;width:30px;height:30px;background:#fff;border:solid var(--ink);border-width:0 5px 5px 0;transform:rotate(45deg) skew(12deg,12deg)}
 @keyframes plopp{from{transform:scale(.85) translateY(14px)}}
 h1{font-size:clamp(31px,10.2vw,50px);line-height:1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
@@ -30,7 +31,7 @@ h1{font-size:clamp(31px,10.2vw,50px);line-height:1;letter-spacing:-.02em;font-we
 @keyframes dreh{to{transform:rotate(1440deg)}}
 #hund:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .buehne{overflow:hidden}
-.unten{flex:1;margin-top:-2px;background:var(--un);color:#fff;padding:22px 18px calc(env(safe-area-inset-bottom) + 28px);position:relative;transition:background .4s}
+.unten{flex:1;margin-top:-2px;background:var(--un);color:#fff;padding:22px 18px calc(env(safe-area-inset-bottom) + 28px);position:relative}
 .unten h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .unten ol{list-style:none;margin:0;padding:0}.unten li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:2px solid #fff5}.unten li:first-child{border:0}.unten li span:last-child{flex:none}
 .hell .unten{color:var(--ink)}.hell .unten li{border-color:#1d121240}
@@ -69,8 +70,9 @@ summary{cursor:pointer;padding:10px 0;text-decoration:underline}
 .unten ul{margin:0;padding-left:20px}.unten ul li{display:list-item;border:0;padding:5px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><main>
+<body>
 <div class="kopf"><span>Move Dawg</span><span class="re"><span id="wo"></span><button id="za" data-n="einst" aria-label="Einstellungen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.8"/></svg></button></span></div>
+<main>
 <div class="blase" id="bl" aria-live="polite"><p class="zeit" id="ze" hidden></p><h1 id="ti">MOVE, DAWG!</h1><p id="te"></p><p id="st"></p></div>
 <div class="buehne" id="bu"><button id="hund" aria-label="Dawg antippen"></button></div>
 <div class="unten" id="un"></div>

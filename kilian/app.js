@@ -83,6 +83,7 @@ const serienH=x=>{const S=x?.serie;if(!S)return'';const G=gast(),N=G?x.duell.n:[
 /* ---- Einstellungen ---- */
 /* Versionsverlauf: bei jeder neuen Version oben ergänzen, v wie in sw.js. Keine Geburtstage und keine geheimen Kostüme verraten, die Datei ist öffentlich. */
 const VL=[
+[15,'2026-12-15','Klare Sicht',['Die Leiste oben bleibt beim Scrollen stehen und soll am iPhone nicht mehr verschwimmen.']],
 [14,'2026-12-15','Mehr Ordnung, mehr Druck',['Unten gibt es ein Menü: Heute, Duell, Aufgaben und Kostüme.','Serien: Du siehst, wie viele Trainingstage ihr beide am Stück schafft. Ein Ruhetag dazwischen ist erlaubt.','Wer seine Serie verliert, wird ausgelacht. Von allen.','Es hupt, wenn es ein neues Training gibt. Beim ersten Antippen, vorher darf die App nicht.','Einstellungen hinter dem Zahnrad: Mitteilungen, Ton, Vibrieren und dieser Verlauf.','Versteckte Kostüme wackeln beim Antippen, statt nach oben zu springen.','Neue Versionen kommen schneller an und lassen sich selbst laden.','Ein neues Kostüm. Mehr sag ich nicht.']],
 [13,'2026-12-15','Platz für Überraschungen',['Dein gewähltes Kostüm bleibt an, bis die App ein neues bringt.','Ein verdientes Kostüm ist gleich angezogen.']],
 [12,'2026-12-15','Kostüme groß ansehen',['Tipp auf ein Kostüm, schau es dir groß an und zieh es an.']],
