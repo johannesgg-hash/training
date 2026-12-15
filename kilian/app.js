@@ -23,8 +23,9 @@ const abo=async neu=>{if(!pGeht||Notification.permission!='granted')return;const
 let s=await pm.getSubscription();if(!s)s=await pm.subscribe({userVisibleOnly:true,applicationServerKey:b64(conf.vapid.replace(/-/g,'+').replace(/_/g,'/')+'=')});const j=s.toJSON();return{endpoint:j.endpoint,keys:j.keys}};
 const hallo=async()=>{let sub;try{sub=await abo()}catch{}fragen({art:'hallo',sub})};
 /* ---- Anzeige ---- */
-const TIPP=['AUA! LAUF LIEBER.','FINGER WEG. FÜSSE BEWEGEN.','DU TIPPST. ER TRAINIERT.','STREICHELN VERBRENNT KEINE KALORIEN.','NICHT MICH BEWEGEN. DICH!','WUFF HEISST: LIEGESTÜTZE.','GET UP, DAWG!','NOCH EINMAL TIPPEN = 10 KNIEBEUGEN.','I’M NOT MAD. JUST DISAPPOINTED.','SCHUHE AN. JETZT.'];
-let spruch=null,ti=Math.floor(Math.random()*TIPP.length);
+let spruch=null,ti=0;
+/* Feiertag gilt nur, wenn der Stand vom Pi von heute ist */
+const heuteIso=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},zahl=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%99991};
 const tag=t=>{const d=new Date(t);d.setHours(0,0,0,0);const h=new Date;h.setHours(0,0,0,0);return Math.round((h-d)/864e5)};
 const wann=t=>{const m=Math.floor((Date.now()-t)/6e4),g=tag(t);return m<1?'Gerade eben':m<60?`Vor ${m} ${m==1?'Minute':'Minuten'}`:g<1?`Heute um ${new Date(t).toTimeString().slice(0,5)}`:g==1?'Gestern':new Date(t).toLocaleDateString('de-AT',{weekday:'long'})};
 /* Lange Wörter nie umbrechen, lieber kleiner */
@@ -35,9 +36,9 @@ const zeig=neu=>{const u=$('un'),x=st.stand;$('wo').textContent='';
 if(IOS&&!APP){setz('wart','','HOL MICH AUF DEN HOMESCREEN, DAWG!','Sonst kann ich dich nicht anschreien.');u.innerHTML='<h2>So geht’s in Safari</h2><ul><li>Auf „Teilen“ tippen. Siehst du es nicht, zuerst auf die drei Punkte.</li><li>„Zum Home-Bildschirm“ wählen, dann „Hinzufügen“.</li><li>Move Dawg vom Home-Bildschirm öffnen.</li></ul>';return}
 if(!st.ok){setz('kraft','','WHO’S THERE, DAWG?','Kennwort her, sonst bleibt die Tür zu.');u.innerHTML=`<label for="pin">Kennwort</label><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" ${busy?'disabled':''}><p class="fehler" role="status">${busy?'Dawg schnüffelt daran …':esc(meld)}</p>`;
 const p=$('pin');p.oninput=()=>{p.value=p.value.replace(/\D/g,'');if(p.value.length==4){const pin=p.value;busy='pin';meld='';st.key??=e64(crypto.getRandomValues(new Uint8Array(32)));save();p.blur();zeig();fragen({art:'rein',pin})}};return}
-const T=x?.tr||[],l=T[0],frisch=l&&tag(l.t)<1;
+const T=x?.tr||[],l=T[0],frisch=l&&tag(l.t)<1,w=x?.wart;THEMA=x?.tag==heuteIso()?x.th||'':'';LOOK=zahl(frisch?l.i:heuteIso()+(w?.[0]||''));
 if(spruch)setz(sport,'',spruch,'');else if(frisch)setz(l.s,wann(l.t),l.x,l.b,l.r);
-else setz('wart','','ALLES STILL. DEINE CHANCE, DAWG.',`${x?.wer||'Er'} hat heute noch nichts gemacht.`,'Wenn du jetzt gehst, bist du vorne.');
+else setz('wart','',w?.[0]||'ALLES STILL. DEINE CHANCE, DAWG.',`${x?.wer||'Er'} hat heute noch nichts gemacht.`,w?.[1]||'Wenn du jetzt gehst, bist du vorne.');
 if(x?.woche)$('wo').textContent=`${x.wer} diese Woche: ${x.woche}`;
 let h='';const er=pGeht&&Notification.permission;
 if(!pGeht)h='<div class="hin"><p>Dieses Gerät kann keine Mitteilungen. Am iPhone brauchst du iOS 16.4 oder neuer.</p></div>';
@@ -48,7 +49,7 @@ if($('pu'))$('pu').onclick=pushAn;if(neu)plopp()};
 const pushAn=async()=>{if(busy)return;busy='push';meld='';zeig();let ok='';try{ok=await Notification.requestPermission()}catch{}
 if(ok!='granted'){busy='';meld=ok=='denied'?'':'Du musst auf „Erlauben“ tippen.';return zeig()}
 try{fragen({art:'hallo',sub:await Promise.race([abo(),new Promise((_,x)=>setTimeout(()=>x(Error('Zeit')),45000))])})}catch{busy='';meld='Das hat nicht geklappt. Probier es nochmal.';zeig()}};
-$('hund').onclick=()=>{const h=$('hund');h.classList.remove('hops');h.offsetWidth;h.classList.add('hops');if(!st.ok)return;ti=(ti+1)%TIPP.length;spruch=TIPP[ti];zeig(true);clearTimeout(h.z);h.z=setTimeout(()=>{spruch=null;zeig(true)},3500)};
+$('hund').onclick=()=>{const h=$('hund');h.classList.remove('hops');h.offsetWidth;h.classList.add('hops');const L=st.stand?.tipp||['GET UP, DAWG!'];if(!st.ok)return;ti=(ti+1)%L.length;spruch=L[ti];zeig(true);clearTimeout(h.z);h.z=setTimeout(()=>{spruch=null;zeig(true)},3500)};
 /* ---- Bewegung, 30 Bilder pro Sekunde reichen ---- */
 const h=$('hund');h.innerHTML='<svg viewBox="0 0 360 320" aria-hidden="true"></svg>';const svg=h.firstChild;let zl=0;
 const malen=z=>{if(z-zl>30){zl=z;svg.innerHTML=szene(sport,z/1000)}requestAnimationFrame(malen)};
