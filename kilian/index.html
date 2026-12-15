@@ -18,8 +18,16 @@ h1{font-size:clamp(31px,10.2vw,50px);line-height:1;letter-spacing:-.02em;font-we
 .blase p{margin-top:10px}.blase p+p{margin-top:6px;font-weight:500}
 .zeit{font-size:15px;font-weight:600;margin-bottom:8px}
 #hund{display:block;border:0;background:none;padding:0;width:100%;margin-top:26px;cursor:pointer;touch-action:manipulation}
-#hund svg{display:block;width:100%;height:auto;overflow:visible}#hund.hops svg{animation:hops .4s}
+#hund svg{display:block;width:100%;height:auto;overflow:visible}#hund svg{transform-origin:50% 62%}
+#hund.hops svg{animation:hops .4s}#hund.salto svg{animation:salto .7s ease-in-out}#hund.nah svg{animation:nah .8s}#hund.wackel svg{animation:wackel .6s}#hund.platt svg{animation:platt .6s;transform-origin:50% 87%}#hund.weg svg{animation:weg 1s ease-in-out}#hund.rein svg{animation:rein .7s cubic-bezier(.2,1.3,.5,1)}#hund.dreh svg{animation:dreh 1.5s ease-out}
 @keyframes hops{40%{transform:translateY(-22px) scale(1.03)}}
+@keyframes salto{40%{transform:translateY(-40px) rotate(-190deg) scale(.85)}to{transform:rotate(-360deg)}}
+@keyframes nah{30%,65%{transform:scale(2.1) translateY(14%)}}
+@keyframes wackel{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes platt{30%{transform:scale(1.25,.25)}60%{transform:scale(.85,1.2)}}
+@keyframes weg{45%{transform:translateX(130%)}46%{transform:translateX(-130%)}}
+@keyframes rein{from{transform:translateX(-110%)}}
+@keyframes dreh{to{transform:rotate(1440deg)}}
 #hund:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .buehne{overflow:hidden}
 .unten{flex:1;margin-top:-2px;background:var(--un);color:#fff;padding:22px 18px calc(env(safe-area-inset-bottom) + 28px);position:relative;transition:background .4s}
@@ -30,6 +38,9 @@ h1{font-size:clamp(31px,10.2vw,50px);line-height:1;letter-spacing:-.02em;font-we
 .gross:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.gross:disabled{opacity:.6}
 #pin{display:block;color:var(--ink);width:100%;min-height:76px;margin-top:14px;border:5px solid var(--ink);border-radius:18px;background:#fff;text-align:center;font-size:40px;font-weight:800;letter-spacing:.4em;padding:0 0 0 .4em}
 .hin{margin:0 0 20px}.hin .gross{margin-top:12px}
+#auf{margin-bottom:26px}.karte{background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:22px;padding:16px;margin:10px 0 12px}.karte b{display:block;font-size:25px;line-height:1.1;font-weight:800;margin-bottom:6px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 28px}.kost button{aspect-ratio:1;border:4px solid var(--ink);border-radius:18px;background:var(--bg);padding:2px;cursor:pointer;font-size:30px;font-weight:800;color:var(--ink);overflow:hidden}.kost button[data-zu]{background:#0003;border-style:dashed}.kost button[aria-pressed=true]{background:#fff}.kost svg{display:block;width:100%;height:100%}
 .fehler{min-height:26px;margin-top:10px}
 .unten ul{margin:0;padding-left:20px}.unten ul li{display:list-item;border:0;padding:5px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
