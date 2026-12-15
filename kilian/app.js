@@ -83,7 +83,7 @@ const serienH=x=>{const S=x?.serie;if(!S)return'';const G=gast(),N=G?x.duell.n:[
 /* ---- Einstellungen ---- */
 /* Versionsverlauf: bei jeder neuen Version oben ergänzen, v wie in sw.js. Keine Geburtstage und keine geheimen Kostüme verraten, die Datei ist öffentlich. */
 const VL=[
-[15,'2026-12-15','Klare Sicht',['Die Leiste oben bleibt beim Scrollen stehen und soll am iPhone nicht mehr verschwimmen.']],
+[16,'2026-12-15','Klare Sicht',['Die Leiste oben bleibt beim Scrollen stehen und soll am iPhone nicht mehr verschwimmen.']],
 [14,'2026-12-15','Mehr Ordnung, mehr Druck',['Unten gibt es ein Menü: Heute, Duell, Aufgaben und Kostüme.','Serien: Du siehst, wie viele Trainingstage ihr beide am Stück schafft. Ein Ruhetag dazwischen ist erlaubt.','Wer seine Serie verliert, wird ausgelacht. Von allen.','Es hupt, wenn es ein neues Training gibt. Beim ersten Antippen, vorher darf die App nicht.','Einstellungen hinter dem Zahnrad: Mitteilungen, Ton, Vibrieren und dieser Verlauf.','Versteckte Kostüme wackeln beim Antippen, statt nach oben zu springen.','Neue Versionen kommen schneller an und lassen sich selbst laden.','Ein neues Kostüm. Mehr sag ich nicht.']],
 [13,'2026-12-15','Platz für Überraschungen',['Dein gewähltes Kostüm bleibt an, bis die App ein neues bringt.','Ein verdientes Kostüm ist gleich angezogen.']],
 [12,'2026-12-15','Kostüme groß ansehen',['Tipp auf ein Kostüm, schau es dir groß an und zieh es an.']],
@@ -103,12 +103,12 @@ const rahmen=()=>{if(!st.ok||IOS&&!APP)tab='heute';const an=st.ok&&!(IOS&&!APP),
 let probe='';const kd=$('kd'),gross=t=>{const a=THEMA;THEMA=KOST[probe][0];$('kb').innerHTML=`<svg viewBox="0 0 360 320" aria-hidden="true">${szene(sport,t)}</svg>`;THEMA=a};
 const zeigK=h=>{probe=h;const an=st.wahl==h;$('kn').textContent=kn(h);$('kt').textContent=an?'Hat das Kostüm gerade an.':'Bleibt an, bis ein neues Kostüm kommt.';$('ka').textContent=an?'Ausziehen':'Anziehen';gross(.35);kd.showModal()};
 kd.addEventListener('close',()=>{probe='';$('kb').innerHTML=''});kd.onclick=e=>{if(e.target==kd)kd.close()};$('kz').onclick=()=>kd.close();
-$('ka').onclick=()=>{const h=probe,an=st.wahl==h;kd.close();anz='';if(an)delete st.wahl;else nimm(h);save();tab='heute';laut();werfen(10);trick('weg');sag(an?'ENDLICH WIEDER ICH.':`ICH BIN ${kn(h).toUpperCase()}. FRAG NICHT.`,6000,1);$('bl').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+$('ka').onclick=()=>{const h=probe,an=st.wahl==h;kd.close();anz='';if(an)delete st.wahl;else nimm(h);save();tab='heute';laut();werfen(10);trick('weg');sag(an?'ENDLICH WIEDER ICH.':`ICH BIN ${kn(h).toUpperCase()}. FRAG NICHT.`,6000,1);scrollTo({top:0,behavior:RM?'auto':'smooth'})};
 /* Kurzes Vibrieren. Das iPhone kennt vibrate() nicht, tickt aber beim Umlegen eines Schalters. */
 const tick=()=>{if(st.ruhig)return;try{if(navigator.vibrate)navigator.vibrate([35,40,35]);else $('tick').click()}catch{}};
 /* Neue Version holen: alle Dateien am Zwischenspeicher vorbei laden, dann neu starten. Anmeldung und Kostüme bleiben. */
 const neuLaden=async b=>{b.disabled=true;b.textContent='Lädt …';try{if(navigator.onLine===false)throw Error('offline');const L=await Promise.all(['./','hund.js','app.js','config.json'].map(f=>fetch(f,{cache:'reload',signal:AbortSignal.timeout?.(15000)})));if(L.some(r=>!r.ok))throw Error('Netz');await Promise.race([navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{}),new Promise(r=>setTimeout(r,5000))]);location.reload()}catch{b.disabled=false;b.textContent='Kein Internet. Nochmal versuchen'}};
-const spielKlick=e=>{const b=e.target.closest('button');if(!b||!st.ok)return;const s=b.dataset;if(s.h||s.a=='ja'||s.a=='nein'){eig=1;wesen(held())}const hin=()=>$('bl').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+const spielKlick=e=>{const b=e.target.closest('button');if(!b||!st.ok)return;const s=b.dataset;if(s.h||s.a=='ja'||s.a=='nein'){eig=1;wesen(held())}const hin=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
 if((s.s||s.t||s.a=='weiter')&&Date.now()-letztS<4000){weg0='Langsam! Ich muss die Nachricht erst hintragen.';return zeig()}
 if(s.s){const t=stu[s.s];trick('hops');schick(`Ist bei ${st.stand.wer}. Tut sicher weh.`,{art:'stups',t:mk(t,erFig())});stu=misch(STUPS).slice(0,4)}
 else if(s.w){stu=misch(STUPS.filter(q=>!stu.includes(q))).slice(0,4);zeig()}
