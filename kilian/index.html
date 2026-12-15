@@ -46,6 +46,18 @@ html:has(dialog[open]){overflow:hidden}
 dialog{width:min(calc(100vw - 28px),460px);max-height:calc(100dvh - 40px);overflow:auto;margin:auto;padding:16px;border:5px solid var(--ink);border-radius:26px;background:#fff;color:var(--ink);text-align:center}dialog[open]{animation:plopp .3s cubic-bezier(.3,1.6,.6,1)}dialog::backdrop{background:#1d1212b3}
 dialog h2{font-size:28px;line-height:1.1;font-weight:800}dialog p{margin:8px 0 14px}#kb{background:var(--bg);border:4px solid var(--ink);border-radius:18px;overflow:hidden;margin:12px 0 0}#kb svg{display:block;width:100%}
 #kz{border:0;background:none;text-decoration:underline;min-height:48px;width:100%;margin-top:12px;cursor:pointer}dialog button:focus-visible{outline-color:var(--un)}
+.kost button.zu{animation:zu .4s}@keyframes zu{15%,55%{transform:translateX(-7px) rotate(-5deg)}35%,75%{transform:translateX(7px) rotate(5deg)}}
+.tick{position:fixed;left:-99px;top:0;opacity:0}
+.kopf .re{display:flex;align-items:center;gap:6px}#za{border:0;background:none;width:44px;height:44px;margin:-8px -8px -8px 0;padding:9px;cursor:pointer;border-radius:14px}#za[aria-current]{background:#fff}
+#za svg,nav svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#fff;color:var(--ink);border-top:5px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px max(8px,calc(50vw - 280px)) calc(env(safe-area-inset-bottom) + 6px)}
+nav button{position:relative;border:0;background:none;border-radius:14px;min-height:54px;padding:4px 0;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;cursor:pointer}nav button[aria-current]{background:var(--bg);font-weight:800}nav button.punkt::after{content:'';position:absolute;top:5px;left:calc(50% + 10px);width:13px;height:13px;border-radius:9px;background:#e5262b;border:3px solid #fff}
+body:has(nav:not([hidden])) .unten{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}.ohnefig .unten{margin-top:16px}
+.unter{margin-top:18px}.serie{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:22px;padding:12px 14px;margin:0 0 26px;cursor:pointer;font-weight:500}.serie b{display:block;font-weight:800;line-height:1.2;margin-bottom:2px}.serie svg{width:100%}.serie.tot{grid-template-columns:72px 1fr}
+.vs .fl{width:54px;margin:0 auto 4px}.vs small{display:block;font-size:15px;font-weight:500;margin-top:4px}.vs+.fazit{margin-top:14px}
+.sw,.zeile{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 0;border:0;border-bottom:2px solid #fff5;background:none;text-align:left;cursor:pointer;font-weight:500}.hell .sw,.hell .zeile{border-color:#1d121240}.sw b,.zeile b{display:block;font-weight:800}.sw:disabled{opacity:.6}
+.sw i{flex:none;width:58px;height:34px;border:4px solid var(--ink);border-radius:20px;background:#0003;position:relative;transition:background .2s}.sw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink);transition:transform .2s}.sw[aria-checked=true] i{background:#38b67a}.sw[aria-checked=true] i::after{transform:translateX(24px)}
+.zurueck{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;cursor:pointer}.vl h3{margin:2px 0 4px;font-size:20px;font-weight:800;line-height:1.2}.vl p{font-size:15px;font-weight:500}.vl ul{font-weight:500}
 .chips button:disabled{opacity:.5}.unten section{margin-bottom:26px}.duell>p,.duell details p{margin-top:8px}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-weight:800}.vs em{font-style:normal;font-size:40px}.vs .kk{width:min(112px,100%);margin:auto}.vs svg{display:block;width:100%}.vs strong{display:block;font-size:clamp(34px,11vw,46px);line-height:1;font-variant-numeric:tabular-nums}
 .bar{height:18px;border:4px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;margin:14px 0 10px}.bar i{display:block;height:100%;background:var(--un);border-right:4px solid var(--ink)}.fazit{text-align:center;margin-bottom:10px}
@@ -53,16 +65,17 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:9px 0
 summary{cursor:pointer;padding:10px 0;text-decoration:underline}
 .chips{display:grid;gap:10px;margin:10px 0 18px}.chips button{border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);padding:11px 14px;text-align:left;min-height:48px;cursor:pointer}.chips button:active{background:var(--bg)}.chips button[data-w]{background:none;color:inherit;border-style:dashed}
 .sende{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:6px}.sende input{border:5px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);padding:0 14px;min-height:58px;width:100%}.sende .gross{width:auto}
-.wer{text-align:center}.wer button{border:0;background:none;text-decoration:underline;min-height:44px;cursor:pointer}
 .fehler{min-height:26px;margin-top:10px}
 .unten ul{margin:0;padding-left:20px}.unten ul li{display:list-item;border:0;padding:5px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><main>
-<div class="kopf"><span>Move Dawg</span><span id="wo"></span></div>
+<div class="kopf"><span>Move Dawg</span><span class="re"><span id="wo"></span><button id="za" data-n="einst" aria-label="Einstellungen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.8"/></svg></button></span></div>
 <div class="blase" id="bl" aria-live="polite"><p class="zeit" id="ze" hidden></p><h1 id="ti">MOVE, DAWG!</h1><p id="te"></p><p id="st"></p></div>
-<div class="buehne"><button id="hund" aria-label="Dawg antippen"></button></div>
+<div class="buehne" id="bu"><button id="hund" aria-label="Dawg antippen"></button></div>
 <div class="unten" id="un"></div>
 </main>
+<nav id="nav" aria-label="Bereiche" hidden><button data-n="heute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg>Heute</button><button data-n="duell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5a4 4 0 0 0 4 5M17 6h3.5a4 4 0 0 1-4 5M12 15v5M8 20h8"/></svg>Duell</button><button data-n="auf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6.5v11M17.5 6.5v11M21 9v6M6.5 12h11"/></svg>Aufgaben</button><button data-n="kost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 3 7l5 4 4-6 4 6 5-4-1 11z"/></svg>Kostüme</button></nav>
 <dialog id="kd" aria-labelledby="kn"><h2 id="kn"></h2><div id="kb"></div><p id="kt"></p><button class="gross" id="ka"></button><button id="kz">Schließen</button></dialog>
+<label class="tick" id="tick" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 <script src="hund.js"></script><script src="app.js"></script></body></html>
