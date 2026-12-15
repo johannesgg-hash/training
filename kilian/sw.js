@@ -1,5 +1,5 @@
 // Zuerst Netz, sonst Zwischenspeicher. Nur eigene Speicher löschen: die Trainings-App liegt auf derselben Adresse.
-const C='kilian-12',F=['./','hund.js','app.js','config.json','manifest.webmanifest','archivo.woff2','icon-180.png','icon-192.png','icon-512.png'];
+const C='kilian-13',F=['./','hund.js','app.js','config.json','manifest.webmanifest','archivo.woff2','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kilian-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const q=e.request;if(q.method!='GET'||new URL(q.url).origin!=location.origin)return;
