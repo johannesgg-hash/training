@@ -88,6 +88,7 @@ const regelnH=x=>x?.duell?`<section><h2>Regeln</h2><div class="gruppe">${klapp('
 /* ---- Einstellungen ---- */
 /* Versionsverlauf: bei jeder neuen Version oben ergänzen, v wie in sw.js. Keine Geburtstage und keine geheimen Kostüme verraten, die Datei ist öffentlich. */
 const VL=[
+[18,'2026-12-16','Finger weg vom Text',['Texte werden beim Doppeltippen oder langen Drücken nicht mehr aus Versehen markiert.']],
 [17,'2026-12-16','Aufgeräumt',['Die Einstellungen sind eine eigene Seite, mit „Fertig“ oben rechts.','Wirst du herausgefordert, steht die Aufgabe gleich oben in der Sprechblase.','Auf „Aufgaben“ passt alles auf einen Bildschirm.','Das Duell ist kürzer. Alle Zahlen und die Regeln lassen sich aufklappen.','Deine Kostüme stehen oben, mit Namen. In der großen Ansicht kannst du blättern oder wischen.']],
 [16,'2026-12-15','Klare Sicht',['Die Leiste oben bleibt beim Scrollen stehen und soll am iPhone nicht mehr verschwimmen.']],
 [14,'2026-12-15','Mehr Ordnung, mehr Druck',['Unten gibt es ein Menü: Heute, Duell, Aufgaben und Kostüme.','Serien: Du siehst, wie viele Trainingstage ihr beide am Stück schafft. Ein Ruhetag dazwischen ist erlaubt.','Wer seine Serie verliert, wird ausgelacht. Von allen.','Es hupt, wenn es ein neues Training gibt. Beim ersten Antippen, vorher darf die App nicht.','Einstellungen hinter dem Zahnrad: Mitteilungen, Ton, Vibrieren und dieser Verlauf.','Versteckte Kostüme wackeln beim Antippen, statt nach oben zu springen.','Neue Versionen kommen schneller an und lassen sich selbst laden.','Ein neues Kostüm. Mehr sag ich nicht.']],
