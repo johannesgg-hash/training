@@ -17,6 +17,9 @@ const kam=x=>{if(busy!='push'||x.push||x.raus)clearTimeout(wartet);
 if(x.nein||x.zu){busy='';meld=x.nein?'Falsch, Dawg. Nochmal.':'Zu oft falsch. Probier es in einer Stunde wieder.';return zeig()}
 if(x.raus){st={key:st.key,kost:st.kost,punkte:st.punkte,wahl:st.wahl,wahlT:st.wahlT,stumm:st.stumm,ruhig:st.ruhig,still:st.still};save();busy='';meld='Bitte gib dein Kennwort noch einmal ein.';return zeig()}
 if(x.ok){const neu=st.stand?.tr?.[0]?.i!=x.tr?.[0]?.i;st.ok=1;st.stand=x;save();if(busy!='push'||x.push)busy='';if(x.push)meld='';if(neu){spruch=null;anz='';eig=0;sicht='';werfen(24);trick('salto');laut(x.serie?.[1]?.[3]?'buh':'hupe')}zeig(neu)}};
+/* Stand, der mit dem letzten Push kam (sw.js). Gilt nur, wenn er neuer ist als der vorhandene. */
+const pushStand=async()=>{try{const r=await(await caches.open('dawg-stand')).match('stand'),x=r&&await r.json();if(st.ok&&x?.ok&&x.z>(st.stand?.z||0))kam(x)}catch{}};
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data=='stand')pushStand()});
 const fragen=async x=>{clearTimeout(wartet);wartet=setTimeout(()=>{if(busy){if(busy=='push')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>s?.unsubscribe()).catch(()=>{});busy='';meld='Dawg antwortet gerade nicht. Probier es gleich nochmal.';zeig()}},15000);
 try{conf??=await(await fetch('config.json')).json();await hoeren();await funk(x)}catch{if(busy){clearTimeout(wartet);busy='';meld='Kein Internet, Dawg?';zeig()}}};
 const abo=async neu=>{if(!pGeht||Notification.permission!='granted')return;const pm=(await navigator.serviceWorker.ready).pushManager;conf??=await(await fetch('config.json')).json();
@@ -88,6 +91,7 @@ const regelnH=x=>x?.duell?`<section><h2>Regeln</h2><div class="gruppe">${klapp('
 /* ---- Einstellungen ---- */
 /* Versionsverlauf: bei jeder neuen Version oben ergänzen, v wie in sw.js. Keine Geburtstage und keine geheimen Kostüme verraten, die Datei ist öffentlich. */
 const VL=[
+[19,'2026-12-16','Schneller Bescheid',['Neue Trainings stehen sofort in der App, sobald die Mitteilung da ist.','Auch Trainings, die nur die Uhr von Johannes aufzeichnet, kommen jetzt von selbst an.']],
 [18,'2026-12-16','Finger weg vom Text',['Texte werden beim Doppeltippen oder langen Drücken nicht mehr aus Versehen markiert.']],
 [17,'2026-12-16','Aufgeräumt',['Die Einstellungen sind eine eigene Seite, mit „Fertig“ oben rechts.','Wirst du herausgefordert, steht die Aufgabe gleich oben in der Sprechblase.','Auf „Aufgaben“ passt alles auf einen Bildschirm.','Das Duell ist kürzer. Alle Zahlen und die Regeln lassen sich aufklappen.','Deine Kostüme stehen oben, mit Namen. In der großen Ansicht kannst du blättern oder wischen.']],
 [16,'2026-12-15','Klare Sicht',['Die Leiste oben bleibt beim Scrollen stehen und soll am iPhone nicht mehr verschwimmen.']],
@@ -166,7 +170,7 @@ zeig();if(RM){const m=()=>svg.innerHTML=szene(sport,.35)+mit(.35);m();new Mutati
 if(pGeht||'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Auftritt beim Öffnen */
 const auftritt=()=>{navigator.clearAppBadge?.().catch(()=>{});if(st.ok){trick('rein');setTimeout(()=>werfen(16),450)}};auftritt();
-if(st.ok)hallo();setInterval(()=>{if(st.ok&&!busy&&!spruch&&!document.hidden&&!kd.open)zeig()},60000);
+if(st.ok){pushStand();hallo()}setInterval(()=>{if(st.ok&&!busy&&!spruch&&!document.hidden&&!kd.open)zeig()},60000);
 /* Gast: alle 9 Sekunden ist das andere Tier dran. Nur ganz oben, sonst verrutscht beim Lesen die Seite. */
 setInterval(()=>{if(st.ok&&gast()&&!busy&&!spruch&&!anz&&!document.hidden&&tab=='heute'&&scrollY<60){wechsel();zeig(true);trick('rein')}},9000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){es?.close();es=null}else if(st.ok){zeig();hallo();auftritt()}})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){es?.close();es=null}else if(st.ok){zeig();pushStand();hallo();auftritt()}})}
