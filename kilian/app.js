@@ -6,11 +6,13 @@ const save=()=>{try{localStorage.setItem('kilian',JSON.stringify(st))}catch{}};
 const APP=navigator.standalone||matchMedia('(display-mode:standalone)').matches,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),pGeht='PushManager'in window&&'Notification'in window&&'serviceWorker'in navigator;
 let conf,es,sport='wart',busy='',meld='',wartet=null;
 /* ---- Verbindung zum Pi über ntfy ---- */
+/* Eigener ntfy auf dem Pi (seit kilian-21). ntfy.sh nimmt seit 16.12.2026 aus Browsern nichts mehr an (403 blocked). */
+const NT='https://pi.tail5a069b.ts.net';
 const kanal=async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('movedawg'+st.key))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,40);
 const lesen=async t=>{const[iv,c]=t.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},await crypto.subtle.importKey('raw',b64(st.key),'AES-GCM',false,['decrypt']),b64(c))))};
 const funk=async x=>{const C={name:'ECDH',namedCurve:'P-256'},e=await crypto.subtle.generateKey(C,false,['deriveBits']),z=await crypto.subtle.deriveBits({name:'ECDH',public:await crypto.subtle.importKey('raw',b64(conf.pub),C,false,[])},e.privateKey,256),k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',z),'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
-const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({...x,key:st.key,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})));const r=await fetch('https://ntfy.sh/'+conf.topic,{method:'POST',signal:AbortSignal.timeout?.(15000),body:[await crypto.subtle.exportKey('raw',e.publicKey),iv,c].map(e64).join('.')});if(!r.ok)throw Error(r.status)};
-const hoeren=async()=>{if(es&&es.readyState!=2)return;es=new EventSource(`https://ntfy.sh/${await kanal()}/sse`);es.onmessage=async e=>{try{kam(await lesen(JSON.parse(e.data).message))}catch{}};
+const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({...x,key:st.key,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})));const r=await fetch(NT+'/'+conf.topic,{method:'POST',signal:AbortSignal.timeout?.(15000),body:[await crypto.subtle.exportKey('raw',e.publicKey),iv,c].map(e64).join('.')});if(!r.ok)throw Error(r.status)};
+const hoeren=async()=>{if(es&&es.readyState!=2)return;es=new EventSource(`${NT}/${await kanal()}/sse`);es.onmessage=async e=>{try{kam(await lesen(JSON.parse(e.data).message))}catch{}};
 await new Promise(r=>{es.onopen=r;setTimeout(r,4000)})};
 /* Beim Einschalten weiter warten, bis der Pi die Anmeldung bestätigt. Kommt nichts, war sie tot: wegwerfen, der nächste Versuch holt eine neue. */
 const kam=x=>{if(busy!='push'||x.push||x.raus)clearTimeout(wartet);
@@ -97,6 +99,7 @@ const regelnH=x=>x?.duell?`<section><h2>Regeln</h2><div class="gruppe">${klapp('
 /* ---- Einstellungen ---- */
 /* Versionsverlauf: bei jeder neuen Version oben ergänzen, v wie in sw.js. Keine Geburtstage und keine geheimen Kostüme verraten, die Datei ist öffentlich. */
 const VL=[
+[21,'2026-12-17','Eigene Leitung',['Nachrichten laufen jetzt über eine eigene Leitung direkt zum Pi und kommen wieder zuverlässig an.']],
 [20,'2026-12-16','Nichts geht verloren',['Geht ein Spruch gerade nicht raus, merkt ihn sich die App und schickt ihn von selbst nach.','Die Meldung sagt jetzt, woran es wirklich liegt.']],
 [19,'2026-12-16','Schneller Bescheid',['Neue Trainings stehen sofort in der App, sobald die Mitteilung da ist.','Auch Trainings, die nur die Uhr von Johannes aufzeichnet, kommen jetzt von selbst an.']],
 [18,'2026-12-16','Finger weg vom Text',['Texte werden beim Doppeltippen oder langen Drücken nicht mehr aus Versehen markiert.']],
